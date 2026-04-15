@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DetectPrice — Compare Prices Across Retailers</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- ==================== ADVERTISEMENT BANNER ==================== -->
+  <div class="ad-banner">
+    <div class="ad-container">
+    
+
+      <div class="ad-content">
+        <div class="ad-icon">🛍️</div>
+        <div class="ad-text">
+          <div class="ad-headline">Compare prices across top retailers</div>
+          <div class="ad-subtext">Click a store to open it directly</div>
+        </div>
+      </div>
+
+      <div class="ad-retailers">
+        <span class="retailer-label">SHOP AT:</span>
+        <div class="retailer-links">
+          <a class="retailer-btn" href="https://www.amazon.in" target="_blank" rel="noreferrer">Amazon</a>
+          <a class="retailer-btn" href="https://www.flipkart.com" target="_blank" rel="noreferrer">Flipkart</a>
+          <a class="retailer-btn" href="https://www.reliancedigital.in" target="_blank" rel="noreferrer">Reliance</a>
+          <a class="retailer-btn" href="https://www.vijaysales.com" target="_blank" rel="noreferrer">Vijay Sales</a>
+          <a class="retailer-btn" href="https://www.croma.com" target="_blank" rel="noreferrer">Croma</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ==================== HEADER ==================== -->
+  <header>
+  <div class="header-container">
+    <div class="header-content">
+      <h1 class="brand">
+        DETECT <span class="brand-accent">PRICE</span>
+      </h1>
+
+      <div class="price-badge">Best Price Comparison Platform</div>
+    </div>
+  </div>
+</header>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="container">
+    <!-- ==================== HERO / INTRO ==================== -->
+    <section class="intro-section">
+      <div class="intro-banner">
+        <div class="intro-icon">💎</div>
+
+        <div class="intro-content">
+          <h2>Never Pay Full Price Again</h2>
+          <p>
+            Search your product and compare prices across multiple retailers in seconds.
+            Find the best deal and save money.
+          </p>
+        </div>
+
+        <div class="intro-stats">
+          <div class="stat">
+            <span class="stat-number">1000+</span>
+            <span class="stat-label">Products</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">5+</span>
+            <span class="stat-label">Retailers</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">Fast</span>
+            <span class="stat-label">Compare</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEARCH ==================== -->
+    <section class="search-wrapper">
+      <div class="search-section">
+        <div class="search-container">
+          <input id="searchInput" type="text" placeholder="Search for your product..." />
+          <button id="searchBtn" type="button">Find Best Price</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CATEGORIES ==================== -->
+    <section class="category-section">
+      <div class="section-header">
+        <h3>Browse by Category</h3>
+        <p>Choose what you're looking for</p>
+      </div>
+
+      <div class="category-tabs">
+        <button class="tab-btn active" data-category="all">
+          <span class="tab-icon">🧾</span><span>All Products</span>
+        </button>
+        <button class="tab-btn" data-category="mobiles">
+          <span class="tab-icon">📱</span><span>Mobiles</span>
+        </button>
+        <button class="tab-btn" data-category="laptops">
+          <span class="tab-icon">💻</span><span>Laptops</span>
+        </button>
+        <button class="tab-btn" data-category="tvs">
+          <span class="tab-icon">📺</span><span>TVs</span>
+        </button>
+        <button class="tab-btn" data-category="headphones">
+          <span class="tab-icon">🎧</span><span>Headphones</span>
+        </button>
+        <button class="tab-btn" data-category="appliances">
+          <span class="tab-icon">❄️</span><span>Appliances</span>
+        </button>
+        <button class="tab-btn" data-category="accessories">
+          <span class="tab-icon">🔌</span><span>Accessories</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCTS ==================== -->
+    <section class="products-section">
+      <div class="section-header">
+        <h3>Best Deals</h3>
+        <p>Compare prices and save money</p>
+      </div>
+
+      <!-- JS should render product cards inside this -->
+      <div id="productsGrid"></div>
+    </section>
+
+    <!-- ==================== PAGINATION ==================== -->
+    <section class="pagination-section">
+      <div id="pagination"></div>
+    </section>
+
+    <!-- ==================== INFO ==================== -->
+    <section class="info-banner">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">⚡</div>
+          <h4>Fast Comparison</h4>
+          <p>Get instant price comparisons in seconds.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🛡️</div>
+          <h4>Trusted Retailers</h4>
+          <p>Compare from reliable and popular stores.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">💰</div>
+          <h4>Save Money</h4>
+          <p>Find the lowest price before buying.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">✅</div>
+          <h4>Smart Shopping</h4>
+          <p>Shop confidently with clear price info.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer-section">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h4>About DetectPrice</h4>
+          <p>
+            DetectPrice helps you compare prices across retailers so you can buy at the best price.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Retailers</h4>
+          <ul>
+            <li>🛒 Amazon</li>
+            <li>📦 Flipkart</li>
+            <li>🏪 Reliance Digital</li>
+            <li>🎬 Croma</li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Categories</h4>
+          <ul>
+            <li>📱 Mobiles</li>
+            <li>💻 Laptops</li>
+            <li>📺 TVs</li>
+            <li>🎧 Headphones</li>
+            <li>❄️ Appliances</li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Contact</h4>
+          <p>Email: support@detectprice.com</p>
+          <p>Made for smart shoppers.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 DetectPrice. All rights reserved.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,728 @@
+/* =========================================================
+   DetectPrice — FINAL CSS (Professional + Amazon-like)
+   - Light page background (5% glacier + 95% white)
+   - Dark top navbar only
+   - Brand "PRICE" matches Find Best Price yellow
+   - SHOP AT buttons all same Amazon yellow + 3D
+   - Product boxes / cards unchanged
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+:root{
+  /* Background */
+  --bgTop:#EAF6FF;     /* glacier tint */
+  --bg:#FFFFFF;        /* main white */
+  --page:#FFFFFF;
+
+  /* Surfaces / text */
+  --surface:#ffffff;
+  --text:#0f1111;
+  --muted:#565959;
+  --subtle:#6b7280;
+  --border:#d5d9d9;
+
+  /* Amazon-like colors */
+  --navy:#232F3E;
+
+  /* MATCH Find Best Price button */
+  --brand:#f0c14b;
+  --brand-dark:#a88734;
+
+  --success:#067d62;
+
+  --radius:14px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 10px 24px rgba(17,24,39,.10);
+
+  --max:1200px;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:"Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, var(--bgTop) 0%, var(--bg) 220px);
+  color:var(--text);
+  line-height:1.5;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ==================== TOP STRIP (NAVBAR) ==================== */
+.ad-banner{
+  background:var(--navy);
+  color:#fff;
+  padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,.12);
+
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.ad-container{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:0 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.ad-content{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:260px;
+}
+
+.ad-icon{ font-size:18px; }
+
+.ad-text{ display:flex; flex-direction:column; gap:1px; }
+.ad-headline{ font-weight:800; font-size:13px; letter-spacing:.2px; line-height:1.2; }
+.ad-subtext{ font-size:12px; color:rgba(255,255,255,.82); font-weight:600; line-height:1.2; }
+
+.ad-retailers{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+.retailer-label{
+  font-size:12px;
+  font-weight:800;
+  color:rgba(255,255,255,.88);
+  text-transform:uppercase;
+  letter-spacing:.7px;
+}
+
+/* SHOP AT pills container */
+.retailer-links{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-end;
+}
+
+/* SHOP AT buttons (ALL same Amazon yellow + 3D) */
+.retailer-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:6px 12px;
+  border-radius:999px;
+  text-decoration:none;
+
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.2px;
+
+  color:#111;
+  background:linear-gradient(#f7dfa5, #f0c14b);
+  border:1px solid var(--brand-dark);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.38),
+    0 8px 18px rgba(0,0,0,.22);
+
+  transition:transform .12s ease, filter .12s ease, box-shadow .12s ease;
+}
+
+.retailer-btn:hover{
+  transform:translateY(-1px);
+  filter:brightness(.99);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.42),
+    0 12px 22px rgba(0,0,0,.26);
+}
+
+.retailer-btn:active{
+  transform:translateY(0);
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,.22),
+    0 7px 14px rgba(0,0,0,.20);
+}
+
+/* Safety: if any old logo-chip HTML exists */
+.shop-pill{ display:none !important; }
+.shop-logo{ display:none !important; }
+
+/* ==================== HEADER / BRAND ==================== */
+header{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+
+.header-container{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:18px 16px;
+}
+
+.header-content{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+}
+
+.brand{
+  margin:0;
+  font-size:36px;
+  font-weight:950;
+  letter-spacing:1px;
+  line-height:1.05;
+  text-transform:uppercase;
+  color:#111;
+  text-shadow:0 1px 0 rgba(255,255,255,.7);
+}
+
+/* PRICE yellow matches button */
+.brand-accent{
+  color:var(--brand);
+  font-weight:950;
+  text-shadow:0 10px 18px rgba(240,193,75,.16);
+}
+
+.brand::after{
+  content:"";
+  display:block;
+  width:140px;
+  height:5px;
+  margin-top:10px;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--brand) 0%, var(--brand-dark) 100%);
+  box-shadow:0 10px 18px rgba(240,193,75,.18);
+}
+
+/* Tagline badge */
+.price-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:#fff7e6;
+  border:1px solid rgba(240,193,75,.55);
+  color:#111827;
+  font-size:12.5px;
+  font-weight:800;
+  box-shadow:var(--shadow-sm);
+}
+
+.price-badge::before{
+  content:"🏷️";
+  font-size:15px;
+}
+
+/* ==================== MAIN ==================== */
+.container{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:18px 16px 48px;
+}
+
+/* ==================== INTRO ==================== */
+.intro-section{ margin-bottom:16px; }
+
+.intro-banner{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-md);
+  padding:18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.intro-icon{
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#fff7e6;
+  border:1px solid rgba(240,193,75,.55);
+  font-size:22px;
+}
+
+.intro-content{ flex:1; min-width:240px; }
+.intro-content h2{ font-size:18px; font-weight:900; margin-bottom:4px; }
+.intro-content p{ font-size:13px; color:var(--muted); font-weight:600; }
+
+.intro-stats{ display:flex; gap:10px; flex-wrap:wrap; }
+
+.stat{
+  background:#f9fafb;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:10px 12px;
+  min-width:120px;
+  text-align:center;
+}
+
+.stat-number{ display:block; font-size:16px; font-weight:900; color:#111827; }
+
+.stat-label{
+  display:block;
+  font-size:11px;
+  font-weight:800;
+  color:var(--subtle);
+  text-transform:uppercase;
+  letter-spacing:.7px;
+  margin-top:2px;
+}
+
+/* ==================== SEARCH ==================== */
+.search-wrapper{ margin:14px 0 18px; }
+
+.search-section{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  padding:14px;
+}
+
+.search-container{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.search-section input{
+  flex:1;
+  min-width:240px;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid #cfd4d4;
+  background:#fff;
+  font-size:14px;
+  font-weight:600;
+  outline:none;
+}
+
+.search-section input:focus{
+  border-color:rgba(240,193,75,.75);
+  box-shadow:0 0 0 4px rgba(240,193,75,.22);
+}
+
+.search-section input::placeholder{ color:#8a8f8f; font-weight:600; }
+
+.search-section button{
+  padding:12px 16px;
+  border-radius:12px;
+  border:1px solid var(--brand-dark);
+  background:linear-gradient(#f7dfa5, #f0c14b);
+  color:#111;
+  font-weight:900;
+  cursor:pointer;
+  white-space:nowrap;
+  box-shadow:0 2px 0 rgba(0,0,0,.08);
+}
+
+.search-section button:hover{ filter:brightness(.98); }
+.search-section button:active{ transform:translateY(1px); }
+
+/* ==================== SECTION HEADER ==================== */
+.section-header{ text-align:left; margin:12px 0 10px; }
+
+.section-header h3{
+  font-size:16px;
+  font-weight:900;
+}
+
+.section-header p{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:600;
+  margin-top:4px;
+}
+
+/* ==================== CATEGORY TABS ==================== */
+.category-tabs{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  padding:10px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.tab-btn{
+  border:1px solid #cfd4d4;
+  background:#fff;
+  color:#111827;
+  padding:9px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:900;
+  cursor:pointer;
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+}
+
+.tab-btn:hover{ background:#f7fafc; }
+
+.tab-btn.active{
+  border-color:var(--brand-dark);
+  background:linear-gradient(#f7dfa5, #f0c14b);
+}
+
+.tab-icon{ line-height:1; display:inline-flex; }
+
+/* ==================== PRODUCTS GRID ==================== */
+#productsGrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(270px, 1fr));
+  gap:14px;
+  margin-top:10px;
+}
+
+/* ==================== PRODUCT BOX (UNCHANGED) ==================== */
+.product-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.product-image{
+  background:#f9fafb;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  min-height:140px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:44px;
+}
+
+.product-name{ font-size:14px; font-weight:900; line-height:1.35; color:#111827; }
+.product-specs{ font-size:12.5px; color:#374151; font-weight:700; }
+
+/* Variant dropdown */
+.variant-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.variant-label{
+  font-size:12px;
+  font-weight:900;
+  color:#374151;
+}
+
+.variant-select{
+  flex:1;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid #cfd4d4;
+  background:#fff;
+  font-size:13px;
+  font-weight:800;
+  outline:none;
+}
+
+.variant-select:focus{
+  border-color:rgba(240,193,75,.75);
+  box-shadow:0 0 0 4px rgba(240,193,75,.22);
+}
+
+/* Price */
+.price-display{
+  border:1px solid rgba(6,125,98,.22);
+  background:#f0fdf8;
+  border-radius:14px;
+  padding:12px;
+  font-weight:950;
+  color:var(--success);
+  font-size:16px;
+}
+
+/* Retailers */
+.retailers-list{ display:flex; flex-direction:column; gap:8px; }
+
+.retailer-item{
+  display:grid;
+  grid-template-columns:22px 1fr auto;
+  align-items:center;
+  gap:10px;
+  padding:10px 10px;
+  border:1px solid #e5e7eb;
+  background:#fff;
+  border-radius:14px;
+  transition: background .12s ease;
+}
+
+.retailer-item:hover{ background:#f7fafc; }
+
+.retailer-item.lowest-price{
+  border-color:rgba(6,125,98,.28);
+  background:#f0fdf8;
+  position:relative;
+  border-width:2px;
+}
+
+.retailer-item.lowest-price:hover{ background:#eafff6; }
+
+.retailer-checkbox{ text-align:center; font-size:14px; }
+.retailer-name{ font-size:13px; font-weight:900; color:#111827; }
+.retailer-price{ font-size:13px; font-weight:950; color:#0f1111; }
+
+/* BEST DEAL badge */
+.retailer-item.lowest-price::before{
+  content:"BEST DEAL";
+  position:absolute;
+  top:-10px;
+  right:-10px;
+
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.6px;
+
+  padding:2px 7px;
+  border-radius:999px;
+
+  background:#0a7a63;
+  color:#fff;
+
+  box-shadow:0 2px 6px rgba(10,122,99,.18);
+}
+
+/* Optional pulse (enable by adding class .pulse-best on body if you want later)
+@keyframes lowestPulse {
+  0% { box-shadow: 0 0 0 0 rgba(6,125,98,.35); transform: translateY(0); }
+  50% { box-shadow: 0 0 0 10px rgba(6,125,98,0); transform: translateY(-1px); }
+  100% { box-shadow: 0 0 0 0 rgba(6,125,98,0); transform: translateY(0); }
+}
+body.pulse-best .retailer-item.lowest-price{ animation: lowestPulse 1.6s ease-in-out infinite; }
+*/
+
+/* ==================== PAGINATION ==================== */
+#pagination{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin:18px 0 0;
+  flex-wrap:wrap;
+}
+
+#pagination button{
+  border:1px solid #cfd4d4;
+  background:#fff;
+  border-radius:12px;
+  padding:9px 12px;
+  cursor:pointer;
+  font-weight:900;
+  color:#111827;
+}
+
+#pagination button:hover:not(:disabled){ background:#f7fafc; }
+
+#pagination button.active{
+  border-color:var(--brand-dark);
+  background:linear-gradient(#f7dfa5, #f0c14b);
+}
+
+#pagination button:disabled{ opacity:.5; cursor:not-allowed; }
+
+/* ==================== INFO BANNER ==================== */
+.info-banner{
+  margin-top:18px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  padding:14px;
+}
+
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
+  gap:12px;
+}
+
+.info-card{
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  padding:12px;
+  background:#fff;
+}
+
+.info-icon{ font-size:22px; margin-bottom:6px; }
+.info-card h4{ font-size:13px; font-weight:900; margin-bottom:4px; }
+.info-card p{ font-size:12px; color:var(--muted); font-weight:600; }
+
+/* ==================== FOOTER ==================== */
+.footer-section{
+  margin-top:22px;
+  background:var(--navy);
+  color:rgba(255,255,255,.9);
+  border-radius:var(--radius);
+  padding:18px 16px 12px;
+}
+
+.footer-content{
+  max-width:var(--max);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:12px;
+}
+
+.footer-column h4{
+  color:#fff;
+  font-weight:900;
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.footer-column p,
+.footer-column ul li{
+  font-size:12px;
+  color:rgba(255,255,255,.85);
+  font-weight:600;
+  line-height:1.7;
+}
+
+.footer-column ul{ list-style:none; }
+
+.footer-bottom{
+  max-width:var(--max);
+  margin:12px auto 0;
+  border-top:1px solid rgba(255,255,255,.15);
+  padding-top:10px;
+  text-align:center;
+  font-size:12px;
+  color:rgba(255,255,255,.75);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width:768px){
+  .ad-container{ justify-content:center; }
+  .ad-retailers{ justify-content:center; }
+
+  .header-content{ align-items:center; text-align:center; }
+  .brand::after{ margin-left:auto; margin-right:auto; }
+  .brand{ font-size:28px; }
+
+  .search-section button{ width:100%; }
+  #productsGrid{ grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+@media (max-width:480px){
+  .container{ padding:14px 12px 40px; }
+  #productsGrid{ grid-template-columns:1fr; }
+  .tab-btn{ flex:0 1 calc(50% - 8px); justify-content:center; }
+}
+/* Make header logo PRICE darker (keep other yellows same) */
+.brand-accent{
+  color:#e47911 !important;           /* darker Amazon orange */
+  text-shadow:0 10px 18px rgba(228,121,17,.18) !important;
+}
+
+.brand::after{
+  background: linear-gradient(90deg, #f0c14b 0%, #e47911 100%) !important;
+}
+/* ===== Main background: clean white (no dark) ===== */
+html, body{
+  background: #ffffff !important;
+}
+
+/* ===== SHOP AT area becomes a white card on the dark navbar ===== */
+.ad-retailers{
+  padding: 8px 10px !important;
+  border-radius: 14px !important;
+
+  background: rgba(255,255,255,.98) !important;
+  border: 1px solid rgba(0,0,0,.08) !important;
+
+  box-shadow: 0 10px 24px rgba(0,0,0,.18) !important;
+}
+
+/* SHOP AT label becomes dark text inside white card */
+.retailer-label{
+  color: #111 !important;
+  font-weight: 950 !important;
+  letter-spacing: .8px !important;
+  border-right: 1px solid rgba(0,0,0,.10) !important;
+  padding-right: 10px !important;
+}
+
+/* Buttons: white -> black (same for all sites) */
+.retailer-links .retailer-btn{
+  color: #111 !important;
+  font-weight: 950 !important;
+
+  background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 55%, #0f1111 260%) !important;
+  border: 1px solid rgba(15,17,17,.25) !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.70),
+    0 3px 0 rgba(0,0,0,.18) !important;
+}
+
+.retailer-links .retailer-btn:hover{
+  filter: brightness(.99);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.75),
+    0 4px 0 rgba(0,0,0,.22) !important;
+}
+
+.retailer-links .retailer-btn:active{
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,.20),
+    0 1px 0 rgba(0,0,0,.16) !important;
+}
+/* ===== Glacier-tinted site boxes (NOT pure white) ===== */
+
+/* Page stays clean white */
+html, body{
+  background:#ffffff !important;
+}
+
+/* Make main “sections/boxes” slightly glacier so they stand out */
+.intro-banner,
+.search-section,
+.category-tabs,
+.info-banner,
+#pagination{
+  background: linear-gradient(180deg, #F3FAFF 0%, #FFFFFF 100%) !important;
+  border-color: rgba(17,24,39,.12) !important;
+  box-shadow: 0 10px 26px rgba(17,24,39,.10) !important;
+}
+
+/* Optional: give the stats boxes a tiny glacier tint too */
+.stat,
+.info-card{
+  background: linear-gradient(180deg, #F7FCFF 0%, #FFFFFF 100%) !important;
+}
+/* ===== SHOP AT retailer buttons -> Amazon Yellow (ONLY) ===== */
+.retailer-links .retailer-btn{
+  background: linear-gradient(#f7dfa5, #f0c14b) !important;
+  border: 1px solid #a88734 !important;
+  color: #111 !important;
+}
